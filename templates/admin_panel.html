@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_panel.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">Brand</div>
+
+        <nav class="menu">
+            <a href="/admin_panel" class="active"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+            <a href="{{ url_for('admin.students_section') }}"><i class="fa-solid fa-user-graduate"></i> Students</a>
+            <a href="{{ url_for('admin.admissions') }}"><i class="fa-solid fa-clipboard-check"></i> Admissions</a>
+            <a href="{{url_for('admin.academics')}}"><i class="fa-solid fa-school"></i> Academics</a>
+            <a href="#"><i class="fa-solid fa-file-lines"></i> Marks / Results</a>
+            <a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a>
+            <a href="#"><i class="fa-solid fa-chalkboard-user"></i> Faculty</a>
+            <a href="#"><i class="fa-solid fa-chart-line"></i> Reports</a>
+            <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+            <a href="/admin_logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+        <header class="topbar">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="top-actions">
+                <a href="#" class="add-btn">Add New</a>
+                <i class="fa-regular fa-bell top-icon"></i>
+                <div class="profile-circle">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <section class="stats-row">
+            <div class="stat-card">
+                <div>
+                    <h2>{{ total_students }}</h2>
+                    <p>Total Students</p>
+                </div>
+                <i class="fa-solid fa-hand-holding-dollar stat-icon"></i>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <!-- Left large section -->
+            <div class="panel large-panel">
+                <div class="panel-header">
+                    <h3>Recent Registrations</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Program</th>
+                            <th>Enrollment</th>
+                            <th>Status</th>
+                            <th>Option</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in recent_students %}
+                        <tr>
+                            <td>
+                                {{ s[1] }}
+                                {% if s[2] %} {{ s[2] }}{% endif %}
+                                {{ s[3] }}
+                            </td>
+                            <td>{{ s[4] }} - {{ s[5] }}</td>
+                            <td>{{ s[6] if s[6] else '-' }}</td>
+                            <td>
+                                <span class="status {{ s[7]|lower }}">{{ s[7] }}</span>
+                            </td>
+                            <td>
+                                {% if s[7] == 'PENDING' %}
+                                    <form action="{{ url_for('admin.approve_student', reg_id=s[0]) }}" method="POST" class="inline-form">
+                                        <button type="submit" class="mini-btn approve-btn">Approve</button>
+                                    </form>
+                                    <form action="{{ url_for('admin.reject_student', reg_id=s[0]) }}" method="POST" class="inline-form">
+                                        <button type="submit" class="mini-btn reject-btn">Reject</button>
+                                    </form>
+                                {% else %}
+                                    <button class="mini-btn view-btn">View</button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Right small section -->
+            <div class="panel side-panel">
+                <div class="panel-header">
+                    <h3>New Students</h3>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+
+                <div class="student-list">
+                    {% for s in new_students %}
+                    <div class="student-item">
+                        <div class="avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="student-info">
+                            <div class="student-name">
+                                {{ s[1] }} {% if s[2] %}{{ s[2] }} {% endif %}{{ s[3] }}
+                            </div>
+                            <div class="student-sub">
+                                {{ s[4] }} - {{ s[5] }}
+                            </div>
+                        </div>
+
+                        <div class="student-action">
+                            {% if s[7] == 'PENDING' %}
+                                <form action="{{ url_for('admin.approve_student', reg_id=s[0]) }}" method="POST">
+                                    <button type="submit" class="icon-btn">
+                                        <i class="fa-regular fa-square-check"></i>
+                                    </button>
+                                </form>
+                            {% else %}
+                                <button class="icon-btn">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

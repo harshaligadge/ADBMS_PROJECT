@@ -1,0 +1,397 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Course Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='student_courses_detail.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="topbar">
+            <div>
+                <h1>Student Details</h1>
+                <p>Complete student information and registered courses</p>
+            </div>
+            <a href="{{ url_for('admin.students_section') }}" class="back-btn">Back</a>
+        </div>
+
+        <div class="detail-card">
+            <h2>Complete Student Information</h2>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <label>Registration ID</label>
+                    <p>{{ student[0] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Student ID</label>
+                    <p>{{ student[1] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Enrollment No</label>
+                    <p>{{ student[2] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Program Type</label>
+                    <p>{{ student[3] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Program Name</label>
+                    <p>{{ student[4] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Program Title</label>
+                    <p>{{ student[5] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Allotment Category</label>
+                    <p>{{ student[6] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Candidate Category</label>
+                    <p>{{ student[7] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Admission Quota</label>
+                    <p>{{ student[8] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Title</label>
+                    <p>{{ student[9] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>First Name</label>
+                    <p>{{ student[10] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Middle Name</label>
+                    <p>{{ student[11] or '' }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Last Name</label>
+                    <p>{{ student[12] or '' }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Student Name (Exam)</label>
+                    <p>{{ student[13] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Father Name</label>
+                    <p>{{ student[14] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Mother Name</label>
+                    <p>{{ student[15] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Gender</label>
+                    <p>{{ student[16] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Blood Group</label>
+                    <p>{{ student[17] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Date of Birth</label>
+                    <p>{{ student[18] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Mobile Number</label>
+                    <p>{{ student[19] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email ID</label>
+                    <p>{{ student[20] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Aadhaar No</label>
+                    <p>{{ student[21] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>APAAR ID</label>
+                    <p>{{ student[22] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Nationality</label>
+                    <p>{{ student[23] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Permanent Address</label>
+                    <p>{{ student[24] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Permanent Country</label>
+                    <p>{{ student[25] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Permanent State</label>
+                    <p>{{ student[26] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Permanent City</label>
+                    <p>{{ student[27] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Permanent PIN</label>
+                    <p>{{ student[28] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Correspondence Address</label>
+                    <p>{{ student[29] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Correspondence Country</label>
+                    <p>{{ student[30] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Correspondence State</label>
+                    <p>{{ student[31] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Correspondence City</label>
+                    <p>{{ student[32] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Correspondence PIN</label>
+                    <p>{{ student[33] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Password Hash</label>
+                    <p>{{ student[34] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Created At</label>
+                    <p>{{ student[35] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Status</label>
+                    <p>{{ student[36] }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Current Year</label>
+                    <p>{{ student[37] }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <h2>Registered Courses</h2>
+
+            {% if registered_courses %}
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Course ID</th>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Credits</th>
+                            <th>Semester</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in registered_courses %}
+                        <tr>
+                            <td>{{ course[0] }}</td>
+                            <td>{{ course[1] }}</td>
+                            <td>{{ course[2] }}</td>
+                            <td>{{ course[3] }}</td>
+                            <td>{{ course[4] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="no-course-box">
+                    No courses registered.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html> -->
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Course Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='student_courses_detail.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="topbar">
+            <div>
+                <h1>Student Details</h1>
+                <p>Approved student profile and semester-wise registered courses</p>
+            </div>
+            <a href="{{ url_for('admin.students_section') }}" class="back-btn">Back</a>
+        </div>
+
+        <div class="detail-card">
+            <h2>Student Information</h2>
+            <div class="detail-grid">
+                <div class="detail-item"><label>Student ID</label><p>{{ student[2] }}</p></div>
+                <div class="detail-item"><label>Enrollment No</label><p>{{ student[3] }}</p></div>
+                <div class="detail-item"><label>Name</label><p>{{ student[11] }} {{ student[12] or '' }} {{ student[13] or '' }}</p></div>
+                <div class="detail-item"><label>Email ID</label><p>{{ student[21] }}</p></div>
+                <div class="detail-item"><label>Mobile Number</label><p>{{ student[20] }}</p></div>
+                <div class="detail-item"><label>Program Type</label><p>{{ student[4] }}</p></div>
+                <div class="detail-item"><label>Program Name</label><p>{{ student[5] }}</p></div>
+                <div class="detail-item"><label>Current Year</label><p>{{ student[39] }}</p></div>
+                <div class="detail-item"><label>Academic Year</label><p>{{ student[40] }}</p></div>
+                <div class="detail-item"><label>Current Semester</label><p>{{ student[41] }}</p></div>
+                <div class="detail-item"><label>Session</label><p>{{ student[42] }}</p></div>
+                <div class="detail-item"><label>Status</label><p>{{ student[38] }}</p></div>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="section-head">
+                <h2>Filter Semester Courses</h2>
+                <form method="GET" action="{{ url_for('admin.view_approved_student', reg_id=reg_id) }}" class="semester-form">
+                    <select name="semester" required>
+                        <option value="">Select Semester</option>
+                        {% for sem in range(1, 9) %}
+                            <option value="{{ sem }}" {% if selected_semester == sem %}selected{% endif %}>Semester {{ sem }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="filter-btn">Show Courses</button>
+                </form>
+            </div>
+
+            {% if selected_semester %}
+                <div class="approve-bar">
+                    <form method="POST" action="{{ url_for('admin.approve_semester_courses', reg_id=reg_id) }}">
+                        <input type="hidden" name="semester_no" value="{{ selected_semester }}">
+                        <button type="submit" class="approve-btn">Approve Semester {{ selected_semester }} Courses</button>
+                    </form>
+                </div>
+            {% endif %}
+
+            <h3>Selected Semester Courses</h3>
+            {% if semester_courses %}
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Semester</th>
+                            <th>Academic Year</th>
+                            <th>Session</th>
+                            <th>Course ID</th>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Credits</th>
+                            <th>Status</th>
+                            <th>Approved At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in semester_courses %}
+                        <tr>
+                            <td>{{ course[1] }}</td>
+                            <td>{{ course[2] }}</td>
+                            <td>{{ course[3] }}</td>
+                            <td>{{ course[4] }}</td>
+                            <td>{{ course[5] }}</td>
+                            <td>{{ course[6] }}</td>
+                            <td>{{ course[7] }}</td>
+                            <td>
+                                <span class="status-badge {{ course[8]|lower }}">{{ course[8] }}</span>
+                            </td>
+                            <td>{{ course[10] or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="no-course-box">No courses found for selected semester.</div>
+            {% endif %}
+        </div>
+
+        <div class="course-card">
+            <h2>All Previous + Current Semester Courses</h2>
+            {% if all_courses %}
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Semester</th>
+                            <th>Academic Year</th>
+                            <th>Session</th>
+                            <th>Course ID</th>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Credits</th>
+                            <th>Status</th>
+                            <th>Registered At</th>
+                            <th>Approved At</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in all_courses %}
+                        <tr>
+                            <td>{{ course[1] }}</td>
+                            <td>{{ course[2] }}</td>
+                            <td>{{ course[3] }}</td>
+                            <td>{{ course[4] }}</td>
+                            <td>{{ course[5] }}</td>
+                            <td>{{ course[6] }}</td>
+                            <td>{{ course[7] }}</td>
+                            <td>
+                                <span class="status-badge {{ course[8]|lower }}">{{ course[8] }}</span>
+                            </td>
+                            <td>{{ course[9] }}</td>
+                            <td>{{ course[10] or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="no-course-box">No registered courses found.</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

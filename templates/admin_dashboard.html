@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="admin-card">
+            <h1>Admin Dashboard</h1>
+            <p>Welcome, {{ admin_email }}</p>
+
+            <div class="dashboard-actions">
+                <a href="/admin_logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

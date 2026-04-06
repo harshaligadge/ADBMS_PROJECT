@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Students</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='students.css') }}">
+
+</head>
+
+<body>
+
+<h1>Students</h1>
+
+<table border="1">
+
+<tr>
+
+<th>REG_ID</th>
+<th>STUDENT_ID</th>
+<th>ENROLLMENT_NO</th>
+<th>PROGRAM_TYPE</th>
+<th>PROGRAM_NAME</th>
+<th>PROGRAM_TITLE</th>
+<th>ALLOTMENT_CATEGORY</th>
+<th>CANDIDATE_CATEGORY</th>
+<th>ADMISSION_QUOTA</th>
+<th>TITLE</th>
+<th>FIRST_NAME</th>
+<th>MIDDLE_NAME</th>
+<th>LAST_NAME</th>
+<th>STUDENT_NAME_EXAM</th>
+<th>FATHER_NAME</th>
+<th>MOTHER_NAME</th>
+<th>GENDER</th>
+<th>BLOOD_GROUP</th>
+<th>DOB</th>
+<th>MOBILE_NUMBER</th>
+<th>EMAIL_ID</th>
+<th>AADHAAR_NO</th>
+<th>APAAR_ID</th>
+<th>NATIONALITY</th>
+<th>PERM_ADDRESS</th>
+<th>PERM_COUNTRY</th>
+<th>PERM_STATE</th>
+<th>PERM_CITY</th>
+<th>PERM_PIN</th>
+<th>CORR_ADDRESS</th>
+<th>CORR_COUNTRY</th>
+<th>CORR_STATE</th>
+<th>CORR_CITY</th>
+<th>CORR_PIN</th>
+<th>PASSWORD_HASH</th>
+<th>CREATED_AT</th>
+<th>STATUS</th>
+
+</tr>
+
+{% for s in students %}
+
+<tr>
+
+<td>{{ s[0] }}</td>
+<td>{{ s[1] }}</td>
+<td>{{ s[2] }}</td>
+<td>{{ s[3] }}</td>
+<td>{{ s[4] }}</td>
+<td>{{ s[5] }}</td>
+<td>{{ s[6] }}</td>
+<td>{{ s[7] }}</td>
+<td>{{ s[8] }}</td>
+<td>{{ s[9] }}</td>
+<td>{{ s[10] }}</td>
+<td>{{ s[11] }}</td>
+<td>{{ s[12] }}</td>
+<td>{{ s[13] }}</td>
+<td>{{ s[14] }}</td>
+<td>{{ s[15] }}</td>
+<td>{{ s[16] }}</td>
+<td>{{ s[17] }}</td>
+<td>{{ s[18] }}</td>
+<td>{{ s[19] }}</td>
+<td>{{ s[20] }}</td>
+<td>{{ s[21] }}</td>
+<td>{{ s[22] }}</td>
+<td>{{ s[23] }}</td>
+<td>{{ s[24] }}</td>
+<td>{{ s[25] }}</td>
+<td>{{ s[26] }}</td>
+<td>{{ s[27] }}</td>
+<td>{{ s[28] }}</td>
+<td>{{ s[29] }}</td>
+<td>{{ s[30] }}</td>
+<td>{{ s[31] }}</td>
+<td>{{ s[32] }}</td>
+<td>{{ s[33] }}</td>
+<td>{{ s[34] }}</td>
+<td>{{ s[35] }}</td>
+<td>{{ s[36] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

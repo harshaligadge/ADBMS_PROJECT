@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='student_login.css') }}">
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h1>Course Registration System</h1>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('student.student_login') }}" method="POST">
+                <div class="form-group">
+                    <label>Student ID <span>*</span></label>
+                    <input type="text" name="login_id" placeholder="Email / Student ID / Enrollment No" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password <span>*</span></label>
+                    <input type="password" name="password" required>
+                </div>
+
+                <div class="row">
+                    <div class="form-group half">
+                        <label>Academic Year <span>*</span></label>
+                        <select name="academic_year" required>
+                            <option value="">Select</option>
+                            {% for year in academic_years %}
+                            <option value="{{ year[0] }}">{{ year[0] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group half">
+                        <label>Session <span>*</span></label>
+                        <select name="session_type" required>
+                            <option value="">Select</option>
+                            {% for s in sessions %}
+                            <option value="{{ s[0] }}">{{ s[0] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <a href="./register" class="register-link">New Student Registration</a>
+                <a href="#" class="register-link">Forgot Password</a>
+                <button type="submit" class="login-btn">Login</button>
+
+            </form>
+            <br>
+            <a href="/admin" class="admin-btn">Admin Login</a>
+            <footer>
+                <p>Course Registration Portal</p>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

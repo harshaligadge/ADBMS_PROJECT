@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='academics.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">Admin Panel</div>
+        <nav class="menu">
+            <a href="{{ url_for('admin.admin_panel') }}"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a>
+            <a href="{{ url_for('admin.students') }}"><i class="fa-solid fa-user-graduate"></i> Students</a>
+            <a href="{{ url_for('admin.academics') }}" class="active"><i class="fa-solid fa-school"></i> Academics</a>
+            <a href="{{ url_for('admin.admin_logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <h1>Academics Management</h1>
+        </div>
+
+        <div class="card">
+            <form method="GET" action="{{ url_for('admin.academics') }}" class="program-form">
+                <label for="program"><strong>Select Program</strong></label>
+                <select name="program" id="program" onchange="this.form.submit()">
+                    <option value="BTECH" {% if selected_program == 'BTECH' %}selected{% endif %}>BTECH</option>
+                    <option value="MTECH" {% if selected_program == 'MTECH' %}selected{% endif %}>MTECH</option>
+                </select>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Add Department</h2>
+            <form method="POST" action="{{ url_for('admin.add_department') }}" class="department-form">
+                <input type="hidden" name="program_type" value="{{ selected_program }}">
+                <input type="text" name="department_name" placeholder="Enter department name" required>
+                <button type="submit">Add Department</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>{{ selected_program }} Departments</h2>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Department ID</th>
+                        <th>Department Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if departments %}
+                        {% for dept in departments %}
+                        <tr>
+                            <td>{{ dept[0] }}</td>
+                            <td>{{ dept[1] }}</td>
+                            <td>
+                                <a class="btn-link" href="{{ url_for('admin.department_explore', department_id=dept[0]) }}">
+                                    Explore
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="3" class="empty-row">No departments found.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

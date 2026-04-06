@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approved Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='students_section.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="topbar">
+            <div>
+                <h1>Students Section</h1>
+                <p>View approved students by program, department and year</p>
+            </div>
+            <a href="{{ url_for('admin.admin_panel') }}" class="back-btn">Back</a>
+        </div>
+
+        <div class="filter-card">
+            <form method="GET" action="{{ url_for('admin.students_section') }}" class="filter-form">
+                <div class="form-group">
+                    <label>Program</label>
+                    <select name="program_type" onchange="this.form.submit()">
+                        <option value="">Select Program</option>
+                        <option value="BTECH" {% if selected_program == 'BTECH' %}selected{% endif %}>BTECH</option>
+                        <option value="MTECH" {% if selected_program == 'MTECH' %}selected{% endif %}>MTECH</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="department">
+                        <option value="">Select Department</option>
+                        {% for dept in departments %}
+                            <option value="{{ dept[1] }}" {% if selected_department == dept[1] %}selected{% endif %}>
+                                {{ dept[1] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Year</label>
+                    <select name="current_year">
+                        <option value="">Select Year</option>
+                        <option value="1" {% if selected_year == '1' %}selected{% endif %}>1</option>
+                        <option value="2" {% if selected_year == '2' %}selected{% endif %}>2</option>
+                        <option value="3" {% if selected_year == '3' %}selected{% endif %}>3</option>
+                        <option value="4" {% if selected_year == '4' %}selected{% endif %}>4</option>
+                    </select>
+                </div>
+
+                <div class="form-group btn-group">
+                    <button type="submit" class="filter-btn">Show Students</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Enrollment No</th>
+                        <th>Program</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if students %}
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student[0] }}</td>
+                            <td>{{ student[1] }}</td>
+                            <td>{{ student[2] }}</td>
+                            <td>{{ student[3] }}</td>
+                            <td>{{ student[4] }}</td>
+                            <td>{{ student[5] }}</td>
+                            <td>{{ student[6] }}</td>
+                            <td>{{ student[7] }}</td>
+                            <td>
+                                <a class="view-btn" href="{{ url_for('admin.view_approved_student', student_id=student[0]) }}">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="9" class="no-data">
+                                No approved students found for selected filters.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

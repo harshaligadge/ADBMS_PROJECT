@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Student Registration</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <div class="topbar">
+            <div>
+                <h1>Student Registration</h1>
+                <p>Create your student profile</p>
+            </div>
+            <a href="/" class="back-btn">Back to Login</a>
+        </div>
+
+        <form class="registration-form" method="POST" action="/register_student">
+
+            <!-- Program Details -->
+            <div class="form-card">
+                <div class="card-header">
+                    <h2>Program Details</h2>
+                </div>
+
+                <div class="form-grid three-col">
+                    <div class="form-group">
+                        <label>Program Type *</label>
+                        <select name="program_type" required>
+                            <option value="">Select Program Type</option>
+                            <option>BTech</option>
+                            <option>MTech</option>
+                          
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Program *</label>
+                        <select name="program" required>
+                            <option value="">Select Program</option>
+                            <option>Computer Science</option>
+                            <option>Mechanical</option>
+                            <option>Civil</option>
+                            <option>Electrical</option>
+                            <option>Electronics</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Program Title *</label>
+                        <input type="text" name="program_title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Allotment Category</label>
+                        <select name="allotment_category">
+                            <option value="">Select Category</option>
+                            <option>General</option>
+                            <option>OBC</option>
+                            <option>SC</option>
+                            <option>ST</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Candidate Category *</label>
+                        <select name="candidate_category" required>
+                            <option value="">Select Candidate Category</option>
+                            <option>General</option>
+                            <option>OBC</option>
+                            <option>SC</option>
+                            <option>ST</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Admission Quota *</label>
+                        <select name="admission_quota" required>
+                            <option value="">Select Admission Quota</option>
+                            <option>CCMT</option>
+                            <option>Institute Level</option>
+                            <option>Spot</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Details -->
+            <div class="form-card">
+                <div class="card-header">
+                    <h2>Personal Details</h2>
+                </div>
+
+                <div class="form-grid three-col">
+                    <div class="form-group">
+                        <label>Title *</label>
+                        <select name="title" required>
+                            <option value="">Select Title</option>
+                            <option>Mr.</option>
+                            <option>Ms.</option>
+                            <option>Mrs.</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" name="first_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Middle Name</label>
+                        <input type="text" name="middle_name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" name="last_name" required>
+                    </div>
+
+                    <div class="form-group two-col-span">
+                        <label>Student Name (As Per Last Qualifying Exam) *</label>
+                        <input type="text" name="student_name_exam" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Father Name *</label>
+                        <input type="text" name="father_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mother Name *</label>
+                        <input type="text" name="mother_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Blood Group *</label>
+                        <select name="blood_group" required>
+                            <option value="">Select Blood Group</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>O+</option>
+                            <option>AB+</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" name="dob" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number *</label>
+                        <input type="text" name="mobile_number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email ID *</label>
+                        <input type="email" name="email_id" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Aadhaar No. *</label>
+                        <input type="text" name="aadhaar_no" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>APAAR ID *</label>
+                        <input type="text" name="apaar_id" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nationality *</label>
+                        <input type="text" name="nationality" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact / Address Details -->
+            <div class="form-card">
+                <div class="card-header">
+                    <h2>Address Details</h2>
+                </div>
+
+                <div class="address-wrapper">
+                    <div class="address-box">
+                        <h3>Permanent Address</h3>
+
+                        <div class="form-grid two-col">
+                            <div class="form-group full-span">
+                                <label>Address *</label>
+                                <textarea name="perm_address" rows="4" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Country *</label>
+                                <input type="text" name="perm_country" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>State *</label>
+                                <input type="text" name="perm_state" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>City *</label>
+                                <input type="text" name="perm_city" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Pin *</label>
+                                <input type="text" name="perm_pin" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="address-box">
+                        <div class="address-top">
+                            <h3>Correspondence Address</h3>
+                            <label class="checkbox-inline">
+                                <input type="checkbox" id="sameAddress">
+                                Same as permanent
+                            </label>
+                        </div>
+
+                        <div class="form-grid two-col">
+                            <div class="form-group full-span">
+                                <label>Address *</label>
+                                <textarea name="corr_address" id="corr_address" rows="4" required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Country *</label>
+                                <input type="text" name="corr_country" id="corr_country" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>State *</label>
+                                <input type="text" name="corr_state" id="corr_state" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>City *</label>
+                                <input type="text" name="corr_city" id="corr_city" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Pin *</label>
+                                <input type="text" name="corr_pin" id="corr_pin" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Details -->
+            <div class="form-card">
+                <div class="card-header">
+                    <h2>Account Details</h2>
+                </div>
+
+                <div class="form-grid two-col">
+                    <div class="form-group">
+                            <label>Password *</label>
+                            <input type="password"
+                                   name="password"
+                                   id="password"
+                                   required
+                                    minlength="8">
+                </div>
+
+                            <div class="form-group">
+                            <label>Confirm Password *</label>
+                           <input type="password"
+                                  name="confirm_password"
+                                    id="confirm_password"
+                                    required>
+                            </div>
+
+                           <p id="passwordError" style="color:red;"></p>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="reset" class="btn secondary">Reset</button>
+                <button type="submit" class="btn primary">Submit Registration</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        const sameAddress = document.getElementById('sameAddress');
+
+        sameAddress.addEventListener('change', function () {
+            if (this.checked) {
+                document.getElementById('corr_address').value = document.querySelector('[name="perm_address"]').value;
+                document.getElementById('corr_country').value = document.querySelector('[name="perm_country"]').value;
+                document.getElementById('corr_state').value = document.querySelector('[name="perm_state"]').value;
+                document.getElementById('corr_city').value = document.querySelector('[name="perm_city"]').value;
+                document.getElementById('corr_pin').value = document.querySelector('[name="perm_pin"]').value;
+            }
+        });
+    </script>
+
+</body>
+</html>
+<script>
+
+const form = document.querySelector(".registration-form");
+
+form.addEventListener("submit", function(e){
+
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirm_password").value;
+    let error = document.getElementById("passwordError");
+
+    const pattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if(!pattern.test(password)){
+        error.innerText =
+        "Password must contain 8 characters, uppercase, lowercase, number and special character.";
+        e.preventDefault();
+        return;
+    }
+
+    if(password !== confirmPassword){
+        error.innerText = "Passwords do not match.";
+        e.preventDefault();
+        return;
+    }
+
+});
+
+</script>

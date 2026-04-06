@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='student_dashboard.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="topbar">
+            <div>
+                <h1>Student Dashboard</h1>
+                <p>Welcome, {{ session.get('student_name') }}</p>
+            </div>
+            <div class="top-right">
+                <div class="badge">{{ session.get('student_academic_year') }} | {{ session.get('student_session_type') }}</div>
+                <a href="{{ url_for('student.student_logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </div>
+
+        <div class="student-info-card">
+            <div class="info-grid">
+                <div class="info-box">
+                    <label>Student ID</label>
+                    <p>{{ student[2] }}</p>
+                </div>
+                <div class="info-box">
+                    <label>Enrollment No</label>
+                    <p>{{ student[3] }}</p>
+                </div>
+                <div class="info-box">
+                    <label>Name</label>
+                    <p>{{ student[11] }} {{ student[12] or '' }} {{ student[13] or '' }}</p>
+                </div>
+                <div class="info-box">
+                    <label>Email ID</label>
+                    <p>{{ student[21] }}</p>
+                </div>
+                <div class="info-box">
+                    <label>Current Year</label>
+                    <p>{{ student[39] }}</p>
+                </div>
+                <div class="info-box">
+                    <label>Current Semester</label>
+                    <p>{{ student[41] }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>App Modules</h2>
+            <p>Access your academic services</p>
+        </div>
+
+        <div class="modules-grid">
+            {% for module in modules %}
+            <div class="module-card">
+                <div class="icon">{{ module.icon }}</div>
+                <h3>{{ module.title }}</h3>
+                <p>{{ module.subtitle1 }}</p>
+                <p>{{ module.subtitle2 }}</p>
+                <span>V. 1.0</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff5f8;
+    color: #3f1d2e;
+}
+
+.page-wrapper {
+    width: 95%;
+    max-width: 1400px;
+    margin: 24px auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #fbcfe8, #f9a8d4);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(219, 39, 119, 0.16);
+}
+
+.topbar h1 {
+    font-size: 30px;
+    color: #831843;
+}
+
+.topbar p {
+    margin-top: 4px;
+    color: #6b2148;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.badge {
+    background: white;
+    color: #be185d;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.logout-btn {
+    text-decoration: none;
+    background: #be185d;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.student-info-card {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 8px 18px rgba(190, 24, 93, 0.1);
+    margin-bottom: 28px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.info-box {
+    background: #fff1f6;
+    border: 1px solid #fbcfe8;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.info-box label {
+    display: block;
+    color: #9d174d;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.info-box p {
+    font-size: 16px;
+    color: #3f1d2e;
+    font-weight: 600;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    color: #9d174d;
+    font-size: 28px;
+}
+
+.section-title p {
+    color: #6b2148;
+    margin-top: 4px;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.module-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 18px rgba(190, 24, 93, 0.12);
+    border: 1px solid #fce7f3;
+    min-height: 220px;
+    transition: transform 0.2s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-4px);
+}
+
+.icon {
+    font-size: 34px;
+    margin-bottom: 14px;
+}
+
+.module-card h3 {
+    font-size: 30px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+.module-card p {
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.module-card span {
+    display: inline-block;
+    margin-top: 18px;
+    color: #6b7280;
+    font-weight: 700;
+}
