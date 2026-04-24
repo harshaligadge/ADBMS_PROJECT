@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='studentregister.css') }}">
+</head>
+<body>
+    <div class="reg-page">
+
+        <div class="page-header">
+            <div>
+                <h1>Registration Management</h1>
+                <p>Manage your student details and course registration</p>
+            </div>
+            <a href="{{ url_for('student.student_dashboard') }}" class="back-btn">Back to Dashboard</a>
+        </div>
+
+        <div class="reg-layout">
+
+            <div class="left-panel">
+                <button class="tab-btn active" onclick="openTab('student-details', this)">Student Details</button>
+                <button class="tab-btn" onclick="openTab('course-registration', this)">Course Registration</button>
+            </div>
+
+            <div class="right-panel">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                   {% if messages %}
+                      {% for category, message in messages %}
+                          <div class="alert {{ category }}">
+                             {{ message }}
+                          </div>
+                      {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <div id="student-details" class="tab-content active">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2>Student Details</h2>
+                            <p>View and update your approved profile information</p>
+                        </div>
+
+                        <form method="POST" action="{{ url_for('student.update_student_details') }}" class="student-form">
+
+                            <input type="hidden" name="approved_id" value="{{ student[0] }}">
+                            <input type="hidden" name="reg_id" value="{{ student[1] }}">
+
+                            <div class="section-box">
+                                <h3>System Information</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Approved ID</label>
+                                        <input type="text" value="{{ student[0] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Registration ID</label>
+                                        <input type="text" value="{{ student[1] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Student ID</label>
+                                        <input type="text" value="{{ student[2] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Enrollment No</label>
+                                        <input type="text" value="{{ student[3] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Status</label>
+                                        <input type="text" value="{{ student[37] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Approved At</label>
+                                        <input type="text" value="{{ student[42] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Created At</label>
+                                        <input type="text" value="{{ student[36] or '' }}" readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-box">
+                                <h3>Academic Information</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Program Type</label>
+                                        <input type="text" name="program_type" value="{{ student[4] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Program Name</label>
+                                        <input type="text" name="program_name" value="{{ student[5] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Program Title</label>
+                                        <input type="text" name="program_title" value="{{ student[6] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Allotment Category</label>
+                                        <input type="text" name="allotment_category" value="{{ student[7] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Candidate Category</label>
+                                        <input type="text" name="candidate_category" value="{{ student[8] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Admission Quota</label>
+                                        <input type="text" name="admission_quota" value="{{ student[9] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Current Year</label>
+                                        <input type="text" name="current_year" value="{{ student[38] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Academic Year</label>
+                                        <input type="text" name="academic_year" value="{{ student[39] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Current Semester No</label>
+                                        <input type="text" name="current_semester_no" value="{{ student[40] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Session Type</label>
+                                        <input type="text" name="session_type" value="{{ student[41] or '' }}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-box">
+                                <h3>Personal Information</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Title</label>
+                                        <input type="text" name="title" value="{{ student[10] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" name="first_name" value="{{ student[11] or '' }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Middle Name</label>
+                                        <input type="text" name="middle_name" value="{{ student[12] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" name="last_name" value="{{ student[13] or '' }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Student Name Exam</label>
+                                        <input type="text" name="student_name_exam" value="{{ student[14] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Father Name</label>
+                                        <input type="text" name="father_name" value="{{ student[15] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Mother Name</label>
+                                        <input type="text" name="mother_name" value="{{ student[16] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Gender</label>
+                                        <input type="text" name="gender" value="{{ student[17] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Blood Group</label>
+                                        <input type="text" name="blood_group" value="{{ student[18] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Date of Birth</label>
+                                        <input type="date" name="dob" value="{{ student[19].strftime('%Y-%m-%d') if student[19] else '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Mobile Number</label>
+                                        <input type="text" name="mobile_number" value="{{ student[20] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email ID</label>
+                                        <input type="email" name="email_id" value="{{ student[21] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Aadhaar No</label>
+                                        <input type="text" name="aadhaar_no" value="{{ student[22] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>APAAR ID</label>
+                                        <input type="text" name="apaar_id" value="{{ student[23] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Nationality</label>
+                                        <input type="text" name="nationality" value="{{ student[24] or '' }}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-box">
+                                <h3>Permanent Address</h3>
+                                <div class="form-grid">
+                                    <div class="form-group full-width">
+                                        <label>Permanent Address</label>
+                                        <textarea name="perm_address">{{ student[25] or '' }}</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Permanent Country</label>
+                                        <input type="text" name="perm_country" value="{{ student[26] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Permanent State</label>
+                                        <input type="text" name="perm_state" value="{{ student[27] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Permanent City</label>
+                                        <input type="text" name="perm_city" value="{{ student[28] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Permanent PIN</label>
+                                        <input type="text" name="perm_pin" value="{{ student[29] or '' }}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-box">
+                                <h3>Correspondence Address</h3>
+                                <div class="form-grid">
+                                    <div class="form-group full-width">
+                                        <label>Correspondence Address</label>
+                                        <textarea name="corr_address">{{ student[30] or '' }}</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Correspondence Country</label>
+                                        <input type="text" name="corr_country" value="{{ student[31] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Correspondence State</label>
+                                        <input type="text" name="corr_state" value="{{ student[32] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Correspondence City</label>
+                                        <input type="text" name="corr_city" value="{{ student[33] or '' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Correspondence PIN</label>
+                                        <input type="text" name="corr_pin" value="{{ student[34] or '' }}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-box">
+                                <h3>Security Information</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Password Hash</label>
+                                        <input type="text" value="{{ student[35] or '' }}" readonly>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Encrypted Password</label>
+                                        <input type="text" value="{{ student[43] or '' }}" readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="update-btn">Update Information</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+               <div id="course-registration" class="tab-content">
+    <div class="content-card">
+        <div class="card-header">
+            <h2>Course Registration</h2>
+            <p>Select your courses for the current semester</p>
+        </div>
+
+        <div class="student-course-summary">
+            <div class="summary-box">
+                <label>Student Name</label>
+                <p>{{ student[11] }} {{ student[12] or '' }} {{ student[13] or '' }}</p>
+            </div>
+            <div class="summary-box">
+                <label>Enrollment No</label>
+                <p>{{ student[3] }}</p>
+            </div>
+            <div class="summary-box">
+                <label>Student ID</label>
+                <p>{{ student[2] }}</p>
+            </div>
+            <div class="summary-box">
+                <label>Program</label>
+                <p>{{ student[6] }}</p>
+            </div>
+            <div class="summary-box">
+                <label>Current Year</label>
+                <p>{{ student[38] }}</p>
+            </div>
+            <div class="summary-box">
+                <label>Current Semester</label>
+                <p>{{ student[40] }}</p>
+            </div>
+        </div>
+
+       {% if already_registered %}
+
+    {% if approved %}
+        <div class="registered-message">
+            <p><strong>Courses Approved Successfully ✅</strong></p>
+            <p>You can now download your registration PDF.</p>
+
+            <a href="{{ url_for('student.download_registered_courses_pdf') }}" class="print-btn">
+                Download PDF
+            </a>
+        </div>
+
+    {% else %}
+        <div class="registered-message">
+            <p><strong>Course registration completed.</strong></p>
+            <p style="color: orange;">⏳ Waiting for admin approval...</p>
+        </div>
+    {% endif %}
+
+{% else %}
+
+{% if not is_current_session %}
+    <div class="registered-message">
+        <p><strong>Previous session view only.</strong></p>
+        <p style="color: orange;">Course registration is allowed only for current session.</p>
+    </div>
+{% else %}
+
+<form method="POST"  id="course-RegistrationForm"  action="{{ url_for('student.submit_course_registration') }}">
+     <div class="course-rules-box">
+                <h3>Rules</h3>
+                <p>1. Total selected courses must be exactly <strong>5</strong>.</p>
+                <p>2. All courses with course type other than <strong>DE</strong> are compulsory.</p>
+                <p>3. Remaining courses can be selected from <strong>DE</strong>.</p>
+                <p>4. Once submitted, registration will be final.</p>
+            </div>
+
+            <div class="course-table-wrapper">
+                <table class="course-table">
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th>Sr No</th>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>L</th>
+                            <th>T</th>
+                            <th>P</th>
+                            <th>Credits</th>
+                            <th>Course Type</th>
+                            <th>Prerequisite</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for course in available_courses %}
+                        <tr>
+                            <td>
+                                {% if course[12] == 'BACKLOG' %}
+                                <input type="checkbox" name="selected_courses" value="{{ course[0] }}" checked onclick="return false;">
+{% elif course[8] == 'DC' %}
+    <input type="checkbox"  class="course-checkbox"   name="selected_courses" value="{{ course[0] }}" checked onclick="return false;">
+{% else %}
+    <input type="checkbox"  class="course-checkbox"   name="selected_courses" value="{{ course[0] }}">
+{% endif %}
+                               {% if course[12] == 'BACKLOG' or course[8] == 'DC' %}
+    <input type="hidden" name="selected_courses" value="{{ course[0] }}">
+{% endif %}
+                            </td>
+                            <td>{{ course[1] }}</td>
+                            <td>{{ course[2] }}</td>
+                            <td>{{ course[3] }}</td>
+                            <td>{{ course[4] or 0 }}</td>
+                            <td>{{ course[5] or 0 }}</td>
+                            <td>{{ course[6] or 0 }}</td>
+                            <td>{{ course[7] or 0 }}</td>
+                           <td>
+    {% if course[12] == 'BACKLOG' %}
+        <span class="type-badge compulsory">BACKLOG</span>
+    {% else %}
+        <span class="type-badge elective">{{ course[8] }}</span>
+    {% endif %}
+</td>
+                            <td>{{ course[13] or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="selection-footer">
+                <div class="selection-info">
+                    Selected Courses: <span id="selectedCount">0</span> / 5
+                </div>
+                <div class="selection-actions">
+                    <button type="submit" class="register-btn">Register Courses</button>
+                </div>
+            </div>
+        </form>
+
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("courseRegistrationForm");
+    const checkboxes = document.querySelectorAll(".course-checkbox");
+    const selectedCount = document.getElementById("selectedCount");
+
+    function updateCount() {
+        let count = 0;
+        checkboxes.forEach(cb => {
+            if (cb.checked || cb.disabled) {
+                count++;
+            }
+        });
+        if (selectedCount) {
+            selectedCount.textContent = count;
+        }
+    }
+
+    checkboxes.forEach(cb => {
+        cb.addEventListener("change", function () {
+            let count = 0;
+            let deChecked = 0;
+
+            checkboxes.forEach(box => {
+                if (box.checked || box.disabled) {
+                    count++;
+                }
+                if (!box.disabled && box.checked) {
+                    deChecked++;
+                }
+            });
+
+            if (count > 5) {
+                this.checked = false;
+                alert("You can select total 5 courses only.");
+            }
+
+            updateCount();
+        });
+    });
+
+    if (form) {
+        form.addEventListener("submit", function (e) {
+            let count = 0;
+
+            checkboxes.forEach(cb => {
+                if (cb.checked || cb.disabled) {
+                    count++;
+                }
+            });
+
+            if (count !== 5) {
+                e.preventDefault();
+                alert("You must select exactly 5 courses including all compulsory courses.");
+                return;
+            }
+
+            const confirmSubmit = confirm("Once registered, course registration will be final. Do you want to continue?");
+            if (!confirmSubmit) {
+                e.preventDefault();
+            }
+        });
+    }
+
+    updateCount();
+});
+</script>
+    <script>
+        function openTab(tabId, button) {
+            let contents = document.querySelectorAll('.tab-content');
+            let buttons = document.querySelectorAll('.tab-btn');
+
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            button.classList.add('active');
+        }
+    </script>
+</body>
+</html>

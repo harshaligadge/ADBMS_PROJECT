@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks / Results Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_marks_results.css') }}">
+</head>
+<body>
+    <div class="marks-page">
+        <div class="page-header">
+            <div>
+                <h1>Marks / Results Entry</h1>
+                <p>Enter student grades course-wise</p>
+            </div>
+            <a href="{{ url_for('admin.admin_panel') }}" class="back-btn">Back to Dashboard</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="filter-card">
+            <form method="GET" action="{{ url_for('admin.marks_results') }}" class="filter-form">
+                <div class="form-group">
+                    <label>Program</label>
+                    <select name="program_id" required onchange="syncProgramName(this); this.form.submit();">
+                        <option value="">Select Program</option>
+                        {% for prog in programs %}
+                            <option
+                                value="{{ prog[0] }}"
+                                data-name="{{ prog[1] }}"
+                                {% if selected_program_id == prog[0]|string %}selected{% endif %}
+                            >
+                                {{ prog[1] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <input type="hidden" name="program_name" id="program_name" value="{{ selected_program_name }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="department_id" required onchange="syncDepartmentName(this); this.form.submit();">
+                        <option value="">Select Department</option>
+                        {% for dept in departments %}
+                            <option
+                                value="{{ dept[0] }}"
+                                data-name="{{ dept[1] }}"
+                                {% if selected_department_id == dept[0]|string %}selected{% endif %}
+                            >
+                                {{ dept[1] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <input type="hidden" name="department_name" id="department_name" value="{{ selected_department_name }}">
+                </div>
+
+                <div class="form-group">
+                    <label>Year</label>
+                       <select name="year_no" required onchange="this.form.submit();">
+                             <option value="">Select Year</option>
+                          {% for yr in years %}
+                              <option value="{{ yr[0] }}" {% if selected_year == yr[0]|string %}selected{% endif %}>
+                                  Year {{ yr[0] }}
+                             </option>
+                         {% endfor %}
+                     </select>
+            </div>
+
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select name="semester_no" required onchange="this.form.submit();">
+                        <option value="">Select Semester</option>
+                        {% for sem in semesters %}
+                            <option value="{{ sem }}" {% if selected_semester == sem|string %}selected{% endif %}>Semester {{ sem }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Course</label>
+                    <select name="course_id" required onchange="syncCourseDetails(this);">
+                        <option value="">Select Course</option>
+                        {% for course in courses %}
+                            <option
+                                value="{{ course[0] }}"
+                                data-code="{{ course[1] }}"
+                                data-title="{{ course[2] }}"
+                                {% if selected_course_id == course[0]|string %}selected{% endif %}
+                            >
+                                {{ course[1] }} - {{ course[2] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <input type="hidden" name="course_code" id="course_code" value="{{ selected_course_code }}">
+                    <input type="hidden" name="course_title" id="course_title" value="{{ selected_course_title }}">
+                </div>
+
+                <div class="form-group btn-group">
+                    <button type="submit" class="load-btn">Load Students</button>
+                </div>
+            </form>
+        </div>
+
+        {% if students %}
+        <div class="sheet-card">
+            <div class="sheet-header">
+                <h2>Student Grade Entry Sheet</h2>
+                <p>Total Students: {{ students|length }}</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('admin.save_student_results') }}">
+                <input type="hidden" name="program_id" value="{{ selected_program_id }}">
+                <input type="hidden" name="program_name" value="{{ selected_program_name }}">
+                <input type="hidden" name="department_id" value="{{ selected_department_id }}">
+                <input type="hidden" name="department_name" value="{{ selected_department_name }}">
+                <input type="hidden" name="year_no" value="{{ selected_year }}">
+                <input type="hidden" name="semester_no" value="{{ selected_semester }}">
+                <input type="hidden" name="course_id" value="{{ selected_course_id }}">
+                <input type="hidden" name="course_code" value="{{ selected_course_code }}">
+                <input type="hidden" name="course_title" value="{{ selected_course_title }}">
+
+                <div class="table-wrapper">
+                    <table class="result-table">
+                        <thead>
+                            <tr>
+                                <th>Sr No</th>
+                                <th>Student Name</th>
+                                <th>Enrollment No</th>
+                                <th>Student ID</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student_row in students %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>
+                                    {{ student_row[3] }}
+                                    <input type="hidden" name="reg_id" value="{{ student_row[0] }}">
+                                    <input type="hidden" name="student_id" value="{{ student_row[1] }}">
+                                    <input type="hidden" name="enrollment_no" value="{{ student_row[2] }}">
+                                    <input type="hidden" name="student_name" value="{{ student_row[3] }}">
+                                </td>
+                                <td>{{ student_row[2] }}</td>
+                                <td>{{ student_row[1] }}</td>
+                                <td>
+                                    <select name="grade" class="grade-input" required>
+                                        <option value="">Select Grade</option>
+                                        {% for g in ['AA', 'AB', 'BB', 'BC', 'CC', 'CD', 'DD','FF','NP','NF','SS','ZZ','W'] %}
+                                            <option value="{{ g }}" {% if existing_results.get(student_row[0]) == g %}selected{% endif %}>{{ g }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="save-actions">
+                    <button type="submit" class="save-btn">Save Results</button>
+                </div>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function syncProgramName(selectEl) {
+            const selected = selectEl.options[selectEl.selectedIndex];
+            document.getElementById('program_name').value = selected.getAttribute('data-name') || '';
+        }
+
+        function syncDepartmentName(selectEl) {
+            const selected = selectEl.options[selectEl.selectedIndex];
+            document.getElementById('department_name').value = selected.getAttribute('data-name') || '';
+        }
+
+        function syncCourseDetails(selectEl) {
+            const selected = selectEl.options[selectEl.selectedIndex];
+            document.getElementById('course_code').value = selected.getAttribute('data-code') || '';
+            document.getElementById('course_title').value = selected.getAttribute('data-title') || '';
+        }
+
+        window.onload = function () {
+            const prog = document.querySelector('select[name="program_id"]');
+            const dept = document.querySelector('select[name="department_id"]');
+            const course = document.querySelector('select[name="course_id"]');
+
+            if (prog) syncProgramName(prog);
+            if (dept) syncDepartmentName(dept);
+            if (course) syncCourseDetails(course);
+        };
+    </script>
+</body>
+</html>

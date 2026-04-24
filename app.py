@@ -1,5 +1,3 @@
-# 
-
 from flask import Flask, redirect, url_for
 from student_registration import registration_bp
 from admin import admin_bp

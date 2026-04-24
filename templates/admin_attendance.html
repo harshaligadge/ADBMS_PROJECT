@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_attendance.css') }}">
+</head>
+<body>
+    <div class="attendance-page">
+        <div class="page-header">
+            <div>
+                <h1>Attendance Management</h1>
+                <p>Mark attendance for students semester-wise</p>
+            </div>
+            <a href="{{ url_for('admin.admin_panel') }}" class="back-btn">Back to Dashboard</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="filter-card">
+            <form method="GET" action="{{ url_for('admin.attendance') }}" class="filter-form">
+                <div class="form-group">
+                    <label>Program</label>
+                   <select name="program_type" required onchange="this.form.submit()">
+                      <option value="">Select Program</option>
+                         {% for prog in programs %}
+                             <option value="{{ prog[0] }}" {% if selected_program == prog[0] %}selected{% endif %}>
+                                 {{ prog[0] }}
+                             </option>
+                         {% endfor %}
+                     </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="program_name" required onchange="this.form.submit()">
+                        <option value="">Select Department</option>
+                          {% for dept in departments %}
+                       <option value="{{ dept[0] }}" {% if selected_department == dept[0] %}selected{% endif %}>
+                         {{ dept[0] }}
+                       </option>
+                         {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Year</label>
+                    <select name="current_year" required onchange="this.form.submit()">
+                       <option value="">Select Year</option>
+                         {% for yr in years %}
+                        <option value="{{ yr[0] }}" {% if selected_year == yr[0]|string %}selected{% endif %}>
+                            Year {{ yr[0] }}
+                         </option>
+                       {% endfor %}
+                       </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select name="semester_no" required>
+                         <option value="">Select Semester</option>
+                         {% for sem in semesters %}
+                          <option value="{{ sem[0] }}" {% if selected_semester == sem[0]|string %}selected{% endif %}>
+                              Semester {{ sem[0] }}
+                          </option>
+                          {% endfor %}
+                          </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" name="attendance_date" value="{{ attendance_date or '' }}" required>
+                </div>
+
+                <div class="form-group btn-group">
+                    <button type="submit" class="load-btn">Load Students</button>
+                </div>
+            </form>
+        </div>
+
+        {% if students %}
+        <div class="sheet-card">
+            <div class="sheet-header">
+                <h2>Attendance Sheet</h2>
+                <p>Total Students: {{ students|length }}</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('admin.save_attendance') }}">
+                <input type="hidden" name="session_type" value="{{ selected_session_type }}">
+                <input type="hidden" name="academic_year" value="{{ selected_academic_year }}">
+                <input type="hidden" name="program_type" value="{{ selected_program }}">
+                <input type="hidden" name="program_name" value="{{ selected_department }}">
+                <input type="hidden" name="current_year" value="{{ selected_year }}">
+                <input type="hidden" name="semester_no" value="{{ selected_semester }}">
+                <input type="hidden" name="attendance_date" value="{{ attendance_date }}">
+
+                <div class="table-wrapper">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Sr No</th>
+                                <th>Student Name</th>
+                                <th>Enrollment No</th>
+                                <th>Student ID</th>
+                                <th>Attendance (1/0)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student_row in students %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>
+                                    {{ student_row[3] }}
+                                    <input type="hidden" name="reg_id" value="{{ student_row[0] }}">
+                                    <input type="hidden" name="student_id" value="{{ student_row[1] }}">
+                                    <input type="hidden" name="enrollment_no" value="{{ student_row[2] }}">
+                                    <input type="hidden" name="student_name" value="{{ student_row[3] }}">
+                                </td>
+                                <td>{{ student_row[2] }}</td>
+                                <td>{{ student_row[1] }}</td>
+                                <td>
+                                    <input
+                                        type="number"
+                                        name="status"
+                                        min="0"
+                                        max="1"
+                                        value="{{ existing_attendance.get(student_row[0], '') }}"
+                                        class="attendance-input"
+                                        required
+                                    >
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="save-actions">
+                    <button type="submit" class="save-btn">Save Attendance</button>
+                </div>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

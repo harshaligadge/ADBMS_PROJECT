@@ -1,0 +1,171 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #1d1d1d;
+}
+
+.page-wrapper {
+    max-width: 1300px;
+    margin: auto;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.topbar h1 {
+    margin: 0;
+    color: #1f2d5a;
+}
+
+.topbar p {
+    margin-top: 6px;
+    color: #666;
+}
+
+.back-btn {
+    background: #1f2d5a;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: #2d437d;
+}
+
+.student-summary {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-box {
+    background: white;
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.summary-box label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2d5a;
+    margin-bottom: 8px;
+}
+
+.summary-box p {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.section-card {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.section-card h2 {
+    margin-top: 0;
+    color: #1f2d5a;
+    margin-bottom: 18px;
+}
+
+.advisor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.advisor-card {
+    background: #f8faff;
+    border: 1px solid #dfe6f3;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.advisor-card h3 {
+    margin-top: 0;
+    color: #1f2d5a;
+    margin-bottom: 12px;
+}
+
+.advisor-card p {
+    margin: 7px 0;
+    color: #444;
+    line-height: 1.4;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    border: 1px solid #d8deea;
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+}
+
+table th {
+    background: #1f2d5a;
+    color: white;
+    white-space: nowrap;
+}
+
+table td {
+    background: #fff;
+}
+
+.empty-msg {
+    color: #777;
+    font-style: italic;
+}
+
+@media (max-width: 1000px) {
+    .student-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .student-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .page-wrapper {
+        padding: 18px;
+    }
+}

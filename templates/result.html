@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+</head>
+<body>
+    <div class="result-page">
+
+        <div class="page-header">
+            <div>
+                <h1>Student Result Portal</h1>
+                <p>Attendance summary and grade card access</p>
+            </div>
+            <a href="{{ url_for('student.student_dashboard') }}" class="back-btn">Back to Dashboard</a>
+        </div>
+
+        <div class="result-layout">
+
+            <!-- LEFT PANEL -->
+            <div class="left-panel">
+                <button class="tab-btn active" onclick="openTab('attendance-tab', this)">Attendance</button>
+                <button class="tab-btn" onclick="openTab('gradecard-tab', this)">Student Grade Card</button>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right-panel">
+
+                <!-- ATTENDANCE TAB -->
+                <div id="attendance-tab" class="tab-content active">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2>Attendance Overview</h2>
+                           <p>{{ student[11] if student else '' }} {{ student[12] if student and student[12] else '' }} {{ student[13] if student and student[13] else '' }}</p>
+                        </div>
+
+                        <div class="student-info-strip">
+                            <div class="mini-box">
+                                <label>Student ID</label>
+                             <p>{{ student[2] if student else '' }}</p>
+                            </div>
+                            <div class="mini-box">
+                                <label>Enrollment No</label>
+                               <p>{{ student[3] if student else '' }}</p>
+                            </div>
+                            <div class="mini-box">
+                                <label>Program</label>
+                               <p>{{ student[6] if student else '' }}</p>
+                            </div>
+                            <div class="mini-box">
+                                <label>Current Semester</label>
+                                <p>{{ student[40] if student else '' }}</p>
+                            </div>
+                        </div>
+
+                        <div class="attendance-dashboard">
+                            <div class="chart-section">
+                                <div
+                                 class="attendance-circle"
+                                      style="
+                                     background:
+                                     conic-gradient(
+                                           #16a34a 0% {{ attendance_percentage or 0 }}%,
+                                          #ef4444 {{ attendance_percentage or 0 }}% 100%
+                                          );
+                                             "
+                                           >
+                                    <div class="inner-circle">
+                                        <span>{{ attendance_percentage or 0 }}%</span>
+                                        <small>Attendance</small>
+                                    </div>
+                                </div>
+
+                                <div class="legend-box">
+                                    <div class="legend-item">
+                                        <span class="legend-color present"></span>
+                                        <span>Present</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color absent"></span>
+                                        <span>Absent</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stats-section">
+                                <div class="stat-card">
+                                    <h3>Total Present Days</h3>
+                                    <p>{{ total_present or 0 }}</p>
+                                </div>
+
+                                <div class="stat-card">
+                                    <h3>Total Absent Days</h3>
+                                    <p>{{ total_absent or 0 }}</p>
+                                </div>
+
+                                <div class="stat-card">
+                                    <h3>Total Marked Days</h3>
+                                    <p>{{ total_days or 0 }}</p>
+                                </div>
+
+                                <div class="stat-card highlight">
+                                    <h3>Attendance Percentage</h3>
+                                    <p>{{ attendance_percentage }}%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRADE CARD TAB -->
+               <div id="gradecard-tab" class="tab-content">
+    <div class="content-card">
+        <div class="card-header">
+            <h2>Student Grade Card</h2>
+
+            {% if grade_rows %}
+            <a href="{{ url_for('student.download_scorecard_pdf') }}" class="download-btn">
+                Download Score Card
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="student-info-strip">
+            <div class="mini-box">
+                <label>Student ID</label>
+                <p>{{ student[2] }}</p>
+            </div>
+
+            <div class="mini-box">
+                <label>Enrollment No</label>
+                <p>{{ student[3] }}</p>
+            </div>
+
+            <div class="mini-box">
+                <label>CGPA</label>
+                <p>{{ cgpa }}</p>
+            </div>
+        </div>
+
+        {% if grade_rows %}
+        <table class="grade-table">
+            <thead>
+                <tr>
+                    <th>Semester</th>
+                    <th>Course Code</th>
+                    <th>Course Title</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in grade_rows %}
+                <tr>
+                    <td>{{ row[10] }}</td>
+                    <td>{{ row[12] }}</td>
+                    <td>{{ row[13] }}</td>
+                    <td>{{ row[14] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No results available yet.</p>
+        {% endif %}
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId, button) {
+            let contents = document.querySelectorAll('.tab-content');
+            let buttons = document.querySelectorAll('.tab-btn');
+
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            button.classList.add('active');
+        }
+    </script>
+</body>
+</html>

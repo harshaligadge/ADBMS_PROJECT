@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Advisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='faculty_advisor.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <div class="topbar">
+            <div>
+                <h1>Faculty Advisor</h1>
+                <p>Advisor and semester faculty details</p>
+            </div>
+            <a href="{{ url_for('student.student_dashboard') }}" class="back-btn">Back to Dashboard</a>
+        </div>
+
+        <div class="student-summary">
+            <div class="summary-box">
+                <label>Student Name</label>
+                <p>{{ student[11] }} {{ student[12] or '' }} {{ student[13] or '' }}</p>
+            </div>
+            <div class="summary-box">
+                <label>Enrollment No</label>
+                <p>{{ student[3] }}</p>
+            </div>
+            <div class="summary-box">
+                <label>Program</label>
+                <p>{{ student[6] }}</p>
+            </div>
+            
+            <div class="summary-box">
+    <label>Program Type</label>
+    <p>{{ student[4] or '-' }}</p>
+</div>
+
+<div class="summary-box">
+    <label>Department</label>
+    <p>{{ student[5] or '-' }}</p>
+</div>
+            <div class="summary-box">
+                <label>Semester</label>
+                <p>{{ selected_semester }}</p>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>Faculty Advisor</h2>
+
+            {% if faculty_advisors %}
+                <div class="advisor-grid">
+                    {% for advisor in faculty_advisors %}
+                    <div class="advisor-card">
+                        <h3>{{ advisor[1] }}</h3>
+                        <p><strong>Qualification:</strong> {{ advisor[2] or '-' }}</p>
+                        <p><strong>Designation:</strong> {{ advisor[3] or '-' }}</p>
+                        <p><strong>Program:</strong> {{ advisor[4] or '-' }}</p>
+                        <p><strong>Department:</strong> {{ advisor[5] or '-' }}</p>
+                        <p><strong>Area of Research:</strong> {{ advisor[6] or '-' }}</p>
+                        <p><strong>Status:</strong> {{ advisor[7] or '-' }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-msg">No faculty advisor assigned for this department/program.</p>
+            {% endif %}
+        </div>
+
+        <div class="section-card">
+            <h2>Semester Faculty</h2>
+
+            {% if semester_faculty %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Faculty Name</th>
+                            <th>Qualification</th>
+                            <th>Designation</th>
+                            <th>Course Code</th>
+                            <th>Course Title</th>
+                            <th>Area of Research</th>
+                            <th>Semester</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for faculty in semester_faculty %}
+                        <tr>
+                            <td>{{ faculty[1] }}</td>
+                            <td>{{ faculty[2] or '-' }}</td>
+                            <td>{{ faculty[3] or '-' }}</td>
+                            <td>{{ faculty[4] or '-' }}</td>
+                            <td>{{ faculty[5] or '-' }}</td>
+                            <td>{{ faculty[6] or '-' }}</td>
+                            <td>{{ faculty[7] or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p class="empty-msg">No faculty assigned for this semester.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</body>
+</html>

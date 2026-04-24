@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request
 from db import get_connection
-from werkzeug.security import generate_password_hash
 import re
+import hashlib
 
 registration_bp = Blueprint('registration', __name__)
 
@@ -23,7 +23,7 @@ def register_student():
     if password != confirm_password:
         return "Passwords do not match"
 
-    password_hash = generate_password_hash(password)
+    password_hash = hashlib.sha256(password.encode()).hexdigest()
 
     connection = get_connection()
     cursor = connection.cursor()

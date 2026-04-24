@@ -116,6 +116,8 @@ body {
 }
 
 .module-card {
+    text-decoration: none;
+    color: inherit;
     background: white;
     border-radius: 18px;
     padding: 22px;
@@ -126,6 +128,7 @@ body {
 }
 
 .module-card:hover {
+    text-decoration: none;
     transform: translateY(-4px);
 }
 

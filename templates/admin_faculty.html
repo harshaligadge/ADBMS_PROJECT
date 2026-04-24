@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_faculty.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Faculty Management</h2>
+
+    <!-- FLASH MESSAGE -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- FORM -->
+    <form method="POST" action="{{ url_for('admin.add_faculty') }}">
+
+        <!-- hidden fields -->
+        <input type="hidden" name="program_type" id="program_type">
+        <input type="hidden" name="department_name" id="department_name">
+        <input type="hidden" name="course_code" id="course_code">
+        <input type="hidden" name="course_title" id="course_title">
+
+        <div class="form-grid">
+
+            <!-- Faculty Name -->
+            <div>
+                <label>Faculty Name</label>
+                <input type="text" name="faculty_name" required>
+            </div>
+
+            <!-- Qualification -->
+            <div>
+                <label>Qualification</label>
+                <input type="text" name="qualification">
+            </div>
+
+           <div>
+    <label>Designation</label>
+    <select name="designation" required>
+        <option value="">Select Designation</option>
+        <option value="Professor">Professor</option>
+        <option value="Associate Professor">Associate Professor</option>
+        <option value="Assistant Professor">Assistant Professor</option>
+        <option value="Adjunct Professor">Adjunct Professor</option>
+        <option value="Visiting Faculty">Visiting Faculty</option>
+        <option value="HOD">HOD</option>
+        <option value="Dean">Dean</option>
+        <option value="Faculty Advisor">Faculty Advisor</option>
+        <option value="Lab Instructor">Lab Instructor</option>
+        <option value="Other">Other</option>
+    </select>
+</div>
+
+            <!-- Program -->
+            <div>
+                <label>Program</label>
+                <select name="program_id" id="program_id" required>
+                    <option value="">Select Program</option>
+                    {% for program in programs %}
+                        <option value="{{ program[0] }}"
+                                data-type="{{ program[1] }}">
+                            {{ program[1] }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Department -->
+            <div>
+                <label>Department</label>
+                <select name="department_id" id="department_id" required>
+                    <option value="">Select Department</option>
+                </select>
+            </div>
+
+            <!-- Course -->
+            <div>
+                <label>Course (Optional)</label>
+                <select name="course_id" id="course_id">
+                    <option value="">None</option>
+                </select>
+            </div>
+
+            <!-- Area of Research -->
+            <div style="grid-column: span 3;">
+                <label>Area of Research</label>
+                <input type="text" name="area_of_research">
+            </div>
+
+        </div>
+
+        <button type="submit">Add Faculty</button>
+    </form>
+
+    <!-- FACULTY TABLE -->
+    <h3>Faculty List</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Qualification</th>
+                    <th>Designation</th>
+                    <th>Program</th>
+                    <th>Department</th>
+                    <th>Course Code</th>
+                    <th>Course Title</th>
+                    <th>Area of Research</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for faculty in faculty_list %}
+                <tr>
+                    <td>{{ faculty[0] }}</td>
+                    <td>{{ faculty[1] }}</td>
+                    <td>{{ faculty[2] }}</td>
+                    <td>{{ faculty[3] }}</td>
+                    <td>{{ faculty[4] }}</td>
+                    <td>{{ faculty[5] or 'None' }}</td>
+                    <td>{{ faculty[6] or 'None' }}</td>
+                    <td>{{ faculty[7] or '-' }}</td>
+                    <td>{{ faculty[8] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- JS -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const programDropdown = document.getElementById("program_id");
+    const departmentDropdown = document.getElementById("department_id");
+    const courseDropdown = document.getElementById("course_id");
+
+    const programTypeInput = document.getElementById("program_type");
+    const departmentNameInput = document.getElementById("department_name");
+    const courseCodeInput = document.getElementById("course_code");
+    const courseTitleInput = document.getElementById("course_title");
+
+    // PROGRAM → DEPARTMENT
+    programDropdown.addEventListener("change", function () {
+        const selectedOption = this.options[this.selectedIndex];
+        const programType = selectedOption.getAttribute("data-type");
+
+        programTypeInput.value = programType || "";
+
+        departmentDropdown.innerHTML = '<option value="">Select Department</option>';
+        courseDropdown.innerHTML = '<option value="">None</option>';
+
+        if (programType) {
+            fetch(`/admin/get_departments/${programType}`)
+                .then(response => response.json())
+                .then(data => {
+                    data.departments.forEach(dept => {
+                        const option = document.createElement("option");
+                        option.value = dept.id;
+                        option.textContent = dept.name;
+                        option.setAttribute("data-name", dept.name);
+                        departmentDropdown.appendChild(option);
+                    });
+                });
+        }
+    });
+
+    // DEPARTMENT → COURSE
+    departmentDropdown.addEventListener("change", function () {
+        const selectedOption = this.options[this.selectedIndex];
+        const departmentId = this.value;
+        const departmentName = selectedOption.getAttribute("data-name");
+
+        departmentNameInput.value = departmentName || "";
+
+        courseDropdown.innerHTML = '<option value="">None</option>';
+
+        if (departmentId) {
+            fetch(`/admin/get_courses/${departmentId}`)
+                .then(response => response.json())
+                .then(data => {
+                    data.courses.forEach(course => {
+                        const option = document.createElement("option");
+                        option.value = course.id;
+                        option.textContent = course.code + " - " + course.title;
+                        option.setAttribute("data-code", course.code);
+                        option.setAttribute("data-title", course.title);
+                        courseDropdown.appendChild(option);
+                    });
+                });
+        }
+    });
+
+    // COURSE → hidden fields
+    courseDropdown.addEventListener("change", function () {
+        const selectedOption = this.options[this.selectedIndex];
+
+        courseCodeInput.value = selectedOption.getAttribute("data-code") || "";
+        courseTitleInput.value = selectedOption.getAttribute("data-title") || "";
+    });
+
+});
+</script>
+
+</body>
+</html>

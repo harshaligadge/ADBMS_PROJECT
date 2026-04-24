@@ -1,0 +1,388 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.result-page {
+    width: 95%;
+    max-width: 1450px;
+    margin: 24px auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    padding: 22px 24px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    box-shadow: 0 10px 24px rgba(59, 130, 246, 0.12);
+}
+
+.page-header h1 {
+    font-size: 30px;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+}
+
+.page-header p {
+    color: #1d4ed8;
+    font-size: 15px;
+}
+
+.back-btn {
+    text-decoration: none;
+    background: #1e3a8a;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.result-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.left-panel {
+    width: 260px;
+    background: white;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 8px 18px rgba(59, 130, 246, 0.08);
+    position: sticky;
+    top: 20px;
+}
+
+.tab-btn {
+    width: 100%;
+    border: none;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 15px 16px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.tab-btn:hover {
+    background: #dbeafe;
+}
+
+.tab-btn.active {
+    background: #1e3a8a;
+    color: white;
+}
+
+.right-panel {
+    flex: 1;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.content-card {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 8px 18px rgba(59, 130, 246, 0.08);
+}
+
+.card-header {
+    margin-bottom: 22px;
+}
+
+.card-header h2 {
+    color: #1e3a8a;
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.card-header p {
+    color: #475569;
+    font-size: 15px;
+}
+
+.student-info-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.mini-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.mini-box label {
+    display: block;
+    font-size: 13px;
+    color: #1d4ed8;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.mini-box p {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.attendance-dashboard {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.chart-section {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.attendance-circle {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.inner-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.inner-circle span {
+    font-size: 30px;
+    font-weight: 800;
+    color: #1e3a8a;
+}
+
+.inner-circle small {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.legend-box {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.legend-color.present {
+    background: #16a34a;
+}
+
+.legend-color.absent {
+    background: #ef4444;
+}
+
+.stats-section {
+    flex: 1.2;
+    min-width: 340px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: 800;
+    color: #1e3a8a;
+}
+
+.stat-card.highlight {
+    background: #dbeafe;
+}
+
+.placeholder-box {
+    background: #eff6ff;
+    border: 1px dashed #93c5fd;
+    border-radius: 14px;
+    padding: 24px;
+    color: #475569;
+    line-height: 1.8;
+}
+
+@media (max-width: 1100px) {
+    .student-info-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    .result-layout {
+        flex-direction: column;
+    }
+
+    .left-panel {
+        width: 100%;
+        position: static;
+    }
+
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .student-info-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-circle {
+        width: 200px;
+        height: 200px;
+    }
+
+    .inner-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .card-header h2 {
+        font-size: 22px;
+    }
+}
+
+.download-btn {
+    text-decoration: none;
+    background: #1e3a8a;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.download-btn:hover {
+    background: #1d4ed8;
+}
+
+.grade-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.grade-table th,
+.grade-table td {
+    border: 1px solid #dbeafe;
+    padding: 12px 14px;
+    text-align: left;
+}
+
+.grade-table th {
+    background: #1e3a8a;
+    color: white;
+    font-weight: 700;
+}
+
+.grade-table tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.grade-table tr:hover {
+    background: #eff6ff;
+}
+
+.grade-table td:last-child {
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.content-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .grade-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .download-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

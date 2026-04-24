@@ -14,7 +14,9 @@
                 <p>Welcome, {{ session.get('student_name') }}</p>
             </div>
             <div class="top-right">
-                <div class="badge">{{ session.get('student_academic_year') }} | {{ session.get('student_session_type') }}</div>
+                <div class="badge">
+                    {{ student_state[7] }} | {{ student_state[6] }}
+                </div>
                 <a href="{{ url_for('student.student_logout') }}" class="logout-btn">Logout</a>
             </div>
         </div>
@@ -23,27 +25,52 @@
             <div class="info-grid">
                 <div class="info-box">
                     <label>Student ID</label>
-                    <p>{{ student[2] }}</p>
+                    <p>{{ student_state[1] }}</p>
                 </div>
+
                 <div class="info-box">
                     <label>Enrollment No</label>
-                    <p>{{ student[3] }}</p>
+                    <p>{{ student_state[2] }}</p>
                 </div>
+
                 <div class="info-box">
                     <label>Name</label>
-                    <p>{{ student[11] }} {{ student[12] or '' }} {{ student[13] or '' }}</p>
+                    <p>{{ student_state[3] }}</p>
                 </div>
+
                 <div class="info-box">
                     <label>Email ID</label>
-                    <p>{{ student[21] }}</p>
+                    <p>{{ student[20] }}</p>
                 </div>
+
                 <div class="info-box">
                     <label>Current Year</label>
-                    <p>{{ student[39] }}</p>
+                    <p>{{ student_state[4] }}</p>
                 </div>
+
                 <div class="info-box">
                     <label>Current Semester</label>
-                    <p>{{ student[41] }}</p>
+                    <p>{{ student_state[5] }}</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Session Type</label>
+                    <p>{{ student_state[6] }}</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Academic Year</label>
+                    <p>{{ student_state[7] }}</p>
+                </div>
+
+                <div class="info-box">
+                    <label>Status</label>
+                    <p>{{ student_state[8] }}</p>
+                </div>
+
+                <div class="info-box">
+                    <label>CGPA</label>
+                    <p>{{ student_state[9] if student_state[9] is not none else 'N/A' }}</p>
                 </div>
             </div>
         </div>
@@ -55,13 +82,13 @@
 
         <div class="modules-grid">
             {% for module in modules %}
-            <div class="module-card">
+            <a href="{{ url_for(module.url) }}" class="module-card">
                 <div class="icon">{{ module.icon }}</div>
                 <h3>{{ module.title }}</h3>
                 <p>{{ module.subtitle1 }}</p>
                 <p>{{ module.subtitle2 }}</p>
                 <span>V. 1.0</span>
-            </div>
+            </a>
             {% endfor %}
         </div>
     </div>
